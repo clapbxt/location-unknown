@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://c6158c7ou8q7k"]
+
+[ext_resource type="Script" uid="uid://dy004r8pjhb43" path="res://scripts/light_switch.gd" id="1_r2nwu"]
+[ext_resource type="PackedScene" uid="uid://cafnrryb7hp5g" path="res://scenes/interactable.tscn" id="2_tuva7"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_we0io"]
+radius = 6.0
+
+[node name="Light_Switch" type="Node2D" unique_id=716668774]
+script = ExtResource("1_r2nwu")
+
+[node name="Interactable" parent="." unique_id=362537071 instance=ExtResource("2_tuva7")]
+interact_name = "Switch Lights"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactable" unique_id=1583942901]
+shape = SubResource("CircleShape2D_we0io")

@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://cfec1v3vrek4u"]
+
+[ext_resource type="Script" uid="uid://bd3ojbjsmyeml" path="res://scripts/game_manager.gd" id="1_vc4nx"]
+[ext_resource type="PackedScene" uid="uid://bg6wfgxtl8nrc" path="res://scenes/splash_screen_manager.tscn" id="2_ts4rt"]
+
+[node name="GameController" type="Node" unique_id=1491465702 node_paths=PackedStringArray("world_2d", "gui")]
+script = ExtResource("1_vc4nx")
+world_2d = NodePath("World2D")
+gui = NodePath("GUI")
+
+[node name="World2D" type="Node2D" parent="." unique_id=1867103108]
+
+[node name="GUI" type="Control" parent="." unique_id=1036312334]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="SplashScreenManager" parent="GUI" unique_id=1160556871 instance=ExtResource("2_ts4rt")]
+layout_mode = 1

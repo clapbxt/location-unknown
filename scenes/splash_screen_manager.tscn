@@ -1,0 +1,96 @@
+[gd_scene format=3 uid="uid://bg6wfgxtl8nrc"]
+
+[ext_resource type="Script" uid="uid://c61buboipp1on" path="res://scripts/SplashScreenManager.gd" id="1_kkrr7"]
+[ext_resource type="Theme" uid="uid://batbkpnv412j8" path="res://assets/themes/main_theme.tres" id="2_dpkmb"]
+[ext_resource type="Texture2D" uid="uid://bq46gudeejmju" path="res://assets/main_menu/GodotSplashPixel.png" id="3_kdutv"]
+[ext_resource type="VideoStream" uid="uid://bq1xxuhx6m1a4" path="res://assets/main_menu/SLG-intro.ogv" id="4_y0m0j"]
+
+[node name="SplashScreenManager" type="Control" unique_id=892745394 node_paths=PackedStringArray("splash_screen_container", "skip_label", "fade_rect")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1.005199, 1)
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("1_kkrr7")
+splash_screen_container = NodePath("SplashScreenControl")
+skip_label = NodePath("SkipLabel")
+fade_rect = NodePath("FadeRect")
+
+[node name="SkipLabel" type="Label" parent="." unique_id=1221699542]
+z_index = 2
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -656.3313
+offset_top = -137.0
+offset_right = 63.6687
+offset_bottom = 23.0
+grow_horizontal = 0
+grow_vertical = 0
+theme = ExtResource("2_dpkmb")
+theme_override_font_sizes/font_size = 24
+text = "Press X to skip"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Background" type="ColorRect" parent="." unique_id=1165130473]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="SplashScreenControl" type="Control" parent="." unique_id=1836800456]
+z_index = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="GodotSplash" type="TextureRect" parent="SplashScreenControl" unique_id=744606685]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 95.50348
+offset_top = 200.0
+offset_right = 1077.5034
+offset_bottom = 200.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("3_kdutv")
+stretch_mode = 2
+
+[node name="SLG-Splash" type="VideoStreamPlayer" parent="SplashScreenControl" unique_id=1283744105]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stream = ExtResource("4_y0m0j")
+
+[node name="FadeRect" type="ColorRect" parent="." unique_id=947316516]
+z_index = 2
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0)
+
+[connection signal="finished" from="SplashScreenControl/SLG-Splash" to="." method="_on_video_stream_player_finished"]

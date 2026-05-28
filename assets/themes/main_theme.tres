@@ -1,0 +1,40 @@
+[gd_resource type="Theme" format=3 uid="uid://batbkpnv412j8"]
+
+[ext_resource type="FontFile" uid="uid://bteortbmul0o5" path="res://assets/fonts/PressStart2P-Regular.ttf" id="1_lxams"]
+[ext_resource type="Texture2D" uid="uid://d2xrtxgvrb1io" path="res://assets/UI/Fantasy/Default/Panel/panel-013.png" id="3_vhku8"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vhku8"]
+bg_color = Color(0.88816106, 0.47045606, 0.22352424, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lxams"]
+bg_color = Color(0.88816106, 0.47045606, 0.22352424, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_lxams"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_gvtt4"]
+texture = ExtResource("3_vhku8")
+texture_margin_left = 12.0
+texture_margin_top = 12.0
+texture_margin_right = 12.0
+texture_margin_bottom = 12.0
+modulate_color = Color(1, 0.3137255, 0, 1)
+
+[resource]
+default_font_size = 48
+Button/colors/font_color = Color(1, 0.3137255, 0, 1)
+Button/colors/font_focus_color = Color(0, 0, 0, 1)
+Button/colors/font_hover_color = Color(0, 0, 0, 1)
+Button/colors/font_pressed_color = Color(0, 0, 0, 1)
+Button/font_sizes/font_size = 32
+Button/fonts/font = ExtResource("1_lxams")
+Button/styles/focus = SubResource("StyleBoxFlat_vhku8")
+Button/styles/hover = SubResource("StyleBoxFlat_lxams")
+Button/styles/normal = SubResource("StyleBoxEmpty_lxams")
+Label/colors/font_color = Color(1, 1, 1, 1)
+Label/colors/font_outline_color = Color(0, 0, 0, 1)
+Label/colors/font_shadow_color = Color(0, 0, 0, 0.7607843)
+Label/constants/shadow_offset_x = 8
+Label/constants/shadow_offset_y = 8
+Label/constants/shadow_outline_size = 4
+Label/fonts/font = ExtResource("1_lxams")
+Panel/styles/panel = SubResource("StyleBoxTexture_gvtt4")

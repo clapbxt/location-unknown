@@ -1,0 +1,338 @@
+[gd_scene format=3 uid="uid://2natdrtw0a3n"]
+
+[ext_resource type="Script" uid="uid://c2i87jlc5vlp0" path="res://scripts/main_menu.gd" id="1_lgwnu"]
+[ext_resource type="Texture2D" uid="uid://djah03qxvww6d" path="res://assets/main_menu/title_frames/1.png" id="2_flqon"]
+[ext_resource type="Texture2D" uid="uid://2ds5vk6bc7" path="res://assets/main_menu/title_frames/2.png" id="3_rcqid"]
+[ext_resource type="Texture2D" uid="uid://cesxpuv6bmgs6" path="res://assets/main_menu/title_frames/3.png" id="4_1ajci"]
+[ext_resource type="Texture2D" uid="uid://7ccvl4uldyxy" path="res://assets/main_menu/title_frames/4.png" id="5_7b55j"]
+[ext_resource type="Texture2D" uid="uid://xvir4418vcyk" path="res://assets/main_menu/title_frames/5.png" id="6_5pajh"]
+[ext_resource type="Texture2D" uid="uid://bk03wg0fdjx05" path="res://assets/main_menu/title_frames/6.png" id="7_j7ex8"]
+[ext_resource type="Shader" uid="uid://cnfnhem4i3aqi" path="res://shaders/title_outline.gdshader" id="8_a8gd2"]
+[ext_resource type="Texture2D" uid="uid://bk1hmuftthd5s" path="res://assets/main_menu/location_unknown_logo (1).png" id="9_hstxw"]
+[ext_resource type="Theme" uid="uid://batbkpnv412j8" path="res://assets/themes/main_theme.tres" id="10_8egab"]
+[ext_resource type="Theme" uid="uid://ctdagnlqof8gt" path="res://assets/themes/world_theme.tres" id="10_rcqid"]
+[ext_resource type="Shader" uid="uid://drm7rl5ygjwn6" path="res://shaders/crt_overlay.gdshader" id="11_gw5y6"]
+[ext_resource type="Shader" uid="uid://b4ex8i5ashotl" path="res://shaders/diamond_fade.gdshader" id="12_flqon"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ptake"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_flqon")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_rcqid")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_1ajci")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_7b55j")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_5pajh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_j7ex8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_5pajh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_7b55j")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_5pajh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_j7ex8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_5pajh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_7b55j")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_1ajci")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_rcqid")
+}],
+"loop": true,
+"name": &"default",
+"speed": 2.0
+}]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2nypq"]
+shader = ExtResource("8_a8gd2")
+shader_parameter/maxLineWidth = 12.00000057
+shader_parameter/minLineWidth = 4.00000019
+shader_parameter/speed = 1.0
+shader_parameter/blockSize = 62.52800297008
+shader_parameter/color = Color(1, 0.3137255, 0, 1)
+shader_parameter/tolerance = 0.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_8vx4p"]
+shader = ExtResource("11_gw5y6")
+shader_parameter/overlay = true
+shader_parameter/scanlines_opacity = 0.2000000095
+shader_parameter/scanlines_width = 0.138000006555
+shader_parameter/grille_opacity = 0.2310000109725
+shader_parameter/resolution = Vector2(640, 480)
+shader_parameter/pixelate = false
+shader_parameter/roll = true
+shader_parameter/roll_speed = 4.0
+shader_parameter/roll_size = 20.00000095
+shader_parameter/roll_variation = 1.8
+shader_parameter/distort_intensity = 0.0050000002375
+shader_parameter/noise_opacity = 0.4
+shader_parameter/noise_speed = 2.0
+shader_parameter/static_noise_intensity = 0.06
+shader_parameter/aberration = 0.02000004845000003
+shader_parameter/brightness = 1.4
+shader_parameter/discolor = false
+shader_parameter/warp_amount = 0.400000019
+shader_parameter/clip_warp = false
+shader_parameter/vignette_intensity = 0.4
+shader_parameter/vignette_opacity = 0.10000000475
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_rcqid"]
+shader = ExtResource("12_flqon")
+shader_parameter/AspectRatio = 1.5
+shader_parameter/Diamonds = 8.0
+shader_parameter/pixel_size = 0.08
+shader_parameter/height = 1.0
+shader_parameter/disable_pixel = false
+shader_parameter/tint_color = Color(1, 0.3137255, 0.003921569, 1)
+
+[node name="MainMenu" type="Control" unique_id=2014793440 node_paths=PackedStringArray("credits_ui", "settings_ui", "fade_rect")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_lgwnu")
+credits_ui = NodePath("Credits")
+settings_ui = NodePath("Settings")
+world_scene = "res://scenes/world.tscn"
+world_gui_scene = "res://scenes/world_gui.tscn"
+fade_rect = NodePath("fade_out")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=130489092]
+position = Vector2(960.5, 540.5)
+scale = Vector2(1.6, 1.574)
+sprite_frames = SubResource("SpriteFrames_ptake")
+autoplay = "default"
+frame_progress = 0.86498713
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=673278094]
+material = SubResource("ShaderMaterial_2nypq")
+position = Vector2(507.49997, 278.85938)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("9_hstxw")
+
+[node name="ButtonVBox" type="VBoxContainer" parent="." unique_id=1685988342]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.07864583
+anchor_top = 0.4814815
+anchor_right = 0.31614584
+anchor_bottom = 0.88148147
+grow_vertical = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="PlayButton" type="Button" parent="ButtonVBox" unique_id=657197990]
+layout_mode = 2
+size_flags_vertical = 3
+theme = ExtResource("10_rcqid")
+text = "> Start Game"
+alignment = 0
+
+[node name="SettingsButton" type="Button" parent="ButtonVBox" unique_id=598435553]
+layout_mode = 2
+size_flags_vertical = 3
+theme = ExtResource("10_rcqid")
+text = "> Settings"
+alignment = 0
+
+[node name="CreditsButton" type="Button" parent="ButtonVBox" unique_id=1457264738]
+layout_mode = 2
+size_flags_vertical = 3
+theme = ExtResource("10_rcqid")
+text = "> Credits"
+alignment = 0
+
+[node name="ExitButton" type="Button" parent="ButtonVBox" unique_id=1164029533]
+layout_mode = 2
+size_flags_vertical = 3
+theme = ExtResource("10_rcqid")
+text = "> Exit"
+alignment = 0
+
+[node name="Settings" type="ColorRect" parent="." unique_id=364370292]
+visible = false
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="CreditsTitle" type="Label" parent="Settings" unique_id=429767329]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -284.0
+offset_top = 80.0
+offset_right = 284.0
+offset_bottom = 216.0
+grow_horizontal = 2
+theme = ExtResource("10_8egab")
+theme_override_font_sizes/font_size = 128
+text = "Settings"
+horizontal_alignment = 1
+
+[node name="CreditsText" type="Label" parent="Settings" unique_id=1386931976]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -284.0
+offset_top = -145.5
+offset_right = 284.0
+offset_bottom = 145.5
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("10_8egab")
+theme_override_constants/line_spacing = 15
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_constants/shadow_outline_size = 8
+theme_override_font_sizes/font_size = 32
+text = "coming soon"
+horizontal_alignment = 1
+autowrap_trim_flags = 128
+
+[node name="ExitSettingsButton" type="Button" parent="Settings" unique_id=2125661274]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -240.0
+offset_top = -144.0
+offset_right = 240.0
+offset_bottom = -64.0
+grow_horizontal = 2
+grow_vertical = 0
+theme = ExtResource("10_rcqid")
+text = "> Main Menu"
+
+[node name="Credits" type="ColorRect" parent="." unique_id=1404247192]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="CreditsTitle" type="Label" parent="Credits" unique_id=466519742]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -284.0
+offset_top = 80.0
+offset_right = 284.0
+offset_bottom = 216.0
+grow_horizontal = 2
+theme = ExtResource("10_8egab")
+theme_override_font_sizes/font_size = 128
+text = "Credits"
+horizontal_alignment = 1
+
+[node name="CreditsText" type="Label" parent="Credits" unique_id=1336080147]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -284.0
+offset_top = -145.5
+offset_right = 284.0
+offset_bottom = 145.5
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("10_8egab")
+theme_override_constants/line_spacing = 15
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_constants/shadow_outline_size = 8
+theme_override_font_sizes/font_size = 32
+text = "Programming - clapbxt
+Game Design - clapbxt
+Pixel Art - Wodzionka
+Additional Art / UI - clapbxt
+Music - TBD
+SFX - TBD
+Engine - Godot"
+horizontal_alignment = 1
+autowrap_trim_flags = 128
+
+[node name="ExitCreditsButton" type="Button" parent="Credits" unique_id=2089590754]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -240.0
+offset_top = -144.0
+offset_right = 240.0
+offset_bottom = -64.0
+grow_horizontal = 2
+grow_vertical = 0
+theme = ExtResource("10_rcqid")
+text = "> Main Menu"
+
+[node name="CRT" type="ColorRect" parent="." unique_id=1567902570]
+material = SubResource("ShaderMaterial_8vx4p")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -120.0
+offset_top = -56.0
+offset_right = 120.0
+offset_bottom = 64.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="fade_out" type="ColorRect" parent="." unique_id=971060971]
+material = SubResource("ShaderMaterial_rcqid")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+rotation = 3.1415927
+pivot_offset = Vector2(960, 540)
+mouse_filter = 2
+
+[connection signal="pressed" from="ButtonVBox/PlayButton" to="." method="_play_button"]
+[connection signal="pressed" from="ButtonVBox/SettingsButton" to="." method="_settings_button"]
+[connection signal="pressed" from="ButtonVBox/CreditsButton" to="." method="_credits_button"]
+[connection signal="pressed" from="ButtonVBox/ExitButton" to="." method="_on_exit_button_pressed"]
+[connection signal="pressed" from="Settings/ExitSettingsButton" to="." method="_exit_settings"]
+[connection signal="pressed" from="Credits/ExitCreditsButton" to="." method="_exit_credits_button"]

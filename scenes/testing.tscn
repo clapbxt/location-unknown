@@ -1,0 +1,13 @@
+[gd_scene load_steps=2 format=3 uid="uid://bearr1iphnj5r"]
+
+[ext_resource type="PackedScene" uid="uid://cvkyw12vqhtal" path="res://scenes/player.tscn" id="1_ryjsw"]
+
+[node name="ColorRect" type="ColorRect"]
+offset_right = 2052.0
+offset_bottom = 1176.0
+
+[node name="player" parent="." instance=ExtResource("1_ryjsw")]
+position = Vector2(910, 490)
+
+[node name="CanvasModulate" type="CanvasModulate" parent="."]
+color = Color(0, 0, 0, 1)

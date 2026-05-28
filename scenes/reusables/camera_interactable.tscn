@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://c1rnb24pmwlxx"]
+
+[ext_resource type="PackedScene" uid="uid://cafnrryb7hp5g" path="res://scenes/interactable.tscn" id="1_iu01t"]
+[ext_resource type="Script" uid="uid://b581dcpt5obro" path="res://scripts/camera_interactable.gd" id="1_xqjub"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_xqjub"]
+radius = 13.0
+
+[node name="camera_interactable" type="Node2D" unique_id=1079737474]
+script = ExtResource("1_xqjub")
+
+[node name="Interactable" parent="." unique_id=362537071 instance=ExtResource("1_iu01t")]
+interact_name = "View Camera"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactable" unique_id=1967050326]
+shape = SubResource("CircleShape2D_xqjub")

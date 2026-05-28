@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://tx8ns846jwib"]
+
+[ext_resource type="Script" uid="uid://co8cqb8j6d054" path="res://scripts/item_data.gd" id="1_78pcw"]
+
+[resource]
+script = ExtResource("1_78pcw")
+item_name = "Metal Scraps"
+value = 15.0
+metadata/_custom_type_script = "uid://co8cqb8j6d054"

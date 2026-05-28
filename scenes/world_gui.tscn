@@ -1,0 +1,113 @@
+[gd_scene format=3 uid="uid://blc3a4m34erpr"]
+
+[ext_resource type="Script" uid="uid://bf6m4yomeat8q" path="res://scripts/world_gui.gd" id="1_pjs1d"]
+[ext_resource type="Shader" uid="uid://d1rfas5m8h6w3" path="res://shaders/shadow.gdshader" id="3_02dys"]
+[ext_resource type="Texture2D" uid="uid://bkhkqbf5nv5r5" path="res://assets/effects/noise_256.png" id="4_0oy34"]
+[ext_resource type="Shader" uid="uid://b4ex8i5ashotl" path="res://shaders/diamond_fade.gdshader" id="5_a3hmg"]
+[ext_resource type="Shader" uid="uid://dlnkoubxnupbj" path="res://shaders/vignette.gdshader" id="6_06h1a"]
+[ext_resource type="Texture2D" uid="uid://dundc0nlac5ky" path="res://icon.svg" id="7_8wl20"]
+[ext_resource type="Theme" uid="uid://ctdagnlqof8gt" path="res://assets/themes/world_theme.tres" id="7_idlr4"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_02dys"]
+shader = ExtResource("3_02dys")
+shader_parameter/noise_tx = ExtResource("4_0oy34")
+shader_parameter/key_color = Color(0, 1, 0, 1)
+shader_parameter/shadow_color = Color(0.0065, 0.0065, 0.0065, 1)
+shader_parameter/shadow_color2 = Color(0, 0, 0, 1)
+shader_parameter/mask_range = 0.1
+shader_parameter/distort_amnt = 0.021
+shader_parameter/distort_scale = 3.718
+shader_parameter/distort_speed = 0.029
+shader_parameter/step_point = 0.5
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_06h1a"]
+shader = ExtResource("5_a3hmg")
+shader_parameter/AspectRatio = 1.5
+shader_parameter/Diamonds = 8.0
+shader_parameter/pixel_size = 0.08
+shader_parameter/height = -1.0
+shader_parameter/disable_pixel = false
+shader_parameter/tint_color = Color(1, 0.3137255, 0.003921569, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_idlr4"]
+shader = ExtResource("6_06h1a")
+shader_parameter/player_position = Vector2(0.5, 0.5)
+shader_parameter/color = Color(0.11, 0.11, 0.11, 1)
+shader_parameter/MULTIPLIER = 0.56
+shader_parameter/SCALE = 1.5
+shader_parameter/SOFTNESS = 0.45
+
+[node name="world_gui" type="CanvasLayer" unique_id=222207194 node_paths=PackedStringArray("fps_label", "fade_rect")]
+script = ExtResource("1_pjs1d")
+fps_label = NodePath("fps_label")
+fade_rect = NodePath("fade_in")
+
+[node name="fps_label" type="Label" parent="." unique_id=1482002390]
+z_index = 1
+z_as_relative = false
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 352.0
+offset_bottom = 81.0
+theme = ExtResource("7_idlr4")
+text = "FPS : x"
+
+[node name="fps_update_timer" type="Timer" parent="." unique_id=1774550091]
+wait_time = 0.25
+autostart = true
+
+[node name="shadow_shader" type="ColorRect" parent="." unique_id=1177921103]
+material = SubResource("ShaderMaterial_02dys")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="fade_in" type="ColorRect" parent="." unique_id=777184160]
+modulate = Color(0, 0, 0, 1)
+self_modulate = Color(0, 0, 0, 1)
+z_index = 1
+material = SubResource("ShaderMaterial_06h1a")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(960, 540)
+color = Color(0, 0, 0, 1)
+
+[node name="vignette" type="ColorRect" parent="." unique_id=1374866898]
+material = SubResource("ShaderMaterial_idlr4")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="InteractLabel" type="Label" parent="." unique_id=1380922519]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -150.5
+offset_top = -105.0
+offset_right = 150.5
+offset_bottom = -40.0
+grow_horizontal = 2
+grow_vertical = 0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+theme = ExtResource("7_idlr4")
+text = "E to interact"
+
+[node name="camera_view" type="Control" parent="." unique_id=1970462927]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Sprite2D" type="Sprite2D" parent="camera_view" unique_id=268197020]
+position = Vector2(932, 565)
+texture = ExtResource("7_8wl20")

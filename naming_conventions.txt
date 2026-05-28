@@ -1,0 +1,37 @@
+GODOT NAMING CONVENTIONS (BY CASE STYLE)
+
+snake_case:
+
+files, scenes, variables, functions, signals
+
+player.gd
+enemy_spawner.tscn
+move_speed
+apply_damage()
+enemy_died
+level_maps/
+
+PascalCase:
+
+classes, node names, autoloads
+examples:
+  Player
+  EnemySpawner
+  GameManager
+  PlayerState
+
+CONSTANT_CASE:
+	
+constants, enums
+examples:
+  MAX_HEALTH
+  GRAVITY
+  IDLE
+  RUNNING
+
+
+RULE OF THUMB:
+
+* PascalCase → types / global systems
+* snake_case → data / behavior
+* UPPER_SNAKE_CASE → constants

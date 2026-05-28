@@ -1,0 +1,189 @@
+[gd_scene format=3 uid="uid://cvkyw12vqhtal"]
+
+[ext_resource type="Script" uid="uid://corb0du3paykw" path="res://scripts/player.gd" id="1_g2els"]
+[ext_resource type="Texture2D" uid="uid://cw3o1svn53t7i" path="res://assets/sprites/new_character_spritesheet.png" id="2_qhqgy"]
+[ext_resource type="Script" uid="uid://bmdomfnm5l0om" path="res://addons/trail_2d/trail_2d.gd" id="3_dqkch"]
+[ext_resource type="PackedScene" uid="uid://bjhke8tq76u0c" path="res://scenes/interact_component.tscn" id="4_dqkch"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_dqkch"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dqkch"]
+atlas = ExtResource("2_qhqgy")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qlg0r"]
+atlas = ExtResource("2_qhqgy")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tuyoq"]
+atlas = ExtResource("2_qhqgy")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fjrip"]
+atlas = ExtResource("2_qhqgy")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ur7pv"]
+atlas = ExtResource("2_qhqgy")
+region = Rect2(32, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y4r1p"]
+atlas = ExtResource("2_qhqgy")
+region = Rect2(64, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d2wvv"]
+atlas = ExtResource("2_qhqgy")
+region = Rect2(96, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3v2ag"]
+atlas = ExtResource("2_qhqgy")
+region = Rect2(0, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jej6c"]
+atlas = ExtResource("2_qhqgy")
+region = Rect2(32, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f1ej7"]
+atlas = ExtResource("2_qhqgy")
+region = Rect2(64, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a8ls1"]
+atlas = ExtResource("2_qhqgy")
+region = Rect2(0, 96, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qfm1y"]
+atlas = ExtResource("2_qhqgy")
+region = Rect2(32, 96, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_y4r1p"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dqkch")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qlg0r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tuyoq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fjrip")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ur7pv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y4r1p")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d2wvv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3v2ag")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jej6c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f1ej7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a8ls1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qfm1y")
+}],
+"loop": true,
+"name": &"walking",
+"speed": 12.0
+}]
+
+[sub_resource type="Curve" id="Curve_dqkch"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.30141845, 0.5066789), 0.0, 0.0, 0, 0, Vector2(1, 0.17516696), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Gradient" id="Gradient_qlg0r"]
+offsets = PackedFloat32Array(0.004901961, 1)
+colors = PackedColorArray(1, 1, 1, 0.25500003, 1, 1, 1, 0)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_3vyb7"]
+radius = 31.249994
+height = 104.99999
+
+[sub_resource type="Gradient" id="Gradient_dqkch"]
+offsets = PackedFloat32Array(0, 0.4528302)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_qlg0r"]
+gradient = SubResource("Gradient_dqkch")
+width = 512
+height = 512
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[node name="player" type="CharacterBody2D" unique_id=2120139537 node_paths=PackedStringArray("player_sprite", "flashlight")]
+collision_layer = 4
+script = ExtResource("1_g2els")
+speed = 150
+player_sprite = NodePath("player_sprite")
+flashlight = NodePath("flashlight")
+
+[node name="player_sprite" type="AnimatedSprite2D" parent="." unique_id=692486662]
+z_index = 1
+material = SubResource("ShaderMaterial_dqkch")
+position = Vector2(-2.2737368e-13, 9.536743e-07)
+rotation = 1.5707964
+scale = Vector2(4, 4)
+sprite_frames = SubResource("SpriteFrames_y4r1p")
+animation = &"walking"
+frame_progress = 0.9796606
+
+[node name="trail1" type="Node2D" parent="player_sprite" unique_id=626538968]
+position = Vector2(3.7500002, 8.75)
+
+[node name="Trail2D" type="Line2D" parent="player_sprite/trail1" unique_id=1860186711]
+position = Vector2(1.2499998, -2.0000002)
+width = 12.0
+width_curve = SubResource("Curve_dqkch")
+gradient = SubResource("Gradient_qlg0r")
+begin_cap_mode = 1
+end_cap_mode = 2
+script = ExtResource("3_dqkch")
+length = 60
+metadata/_custom_type_script = "uid://bmdomfnm5l0om"
+
+[node name="trail2" type="Node2D" parent="player_sprite" unique_id=1762616447]
+position = Vector2(3.7499995, -5)
+
+[node name="Trail2D" type="Line2D" parent="player_sprite/trail2" unique_id=765745660]
+position = Vector2(1.5, -1.5000001)
+width = 12.0
+width_curve = SubResource("Curve_dqkch")
+gradient = SubResource("Gradient_qlg0r")
+begin_cap_mode = 1
+end_cap_mode = 2
+script = ExtResource("3_dqkch")
+length = 60
+metadata/_custom_type_script = "uid://bmdomfnm5l0om"
+
+[node name="player_collider" type="CollisionShape2D" parent="." unique_id=1124762143]
+visible = false
+position = Vector2(0, 9.536743e-07)
+rotation = 1.5707964
+scale = Vector2(0.8, 0.8)
+shape = SubResource("CapsuleShape2D_3vyb7")
+
+[node name="main_camera" type="Camera2D" parent="." unique_id=2042039954]
+zoom = Vector2(3, 3)
+
+[node name="InteractComponent" parent="." unique_id=2117206578 instance=ExtResource("4_dqkch")]
+visible = false
+
+[node name="flashlight" type="PointLight2D" parent="." unique_id=1191593992]
+scale = Vector2(0.5, 0.5)
+energy = 2.0
+blend_mode = 2
+shadow_enabled = true
+texture = SubResource("GradientTexture2D_qlg0r")
+texture_scale = 3.0

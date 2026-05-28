@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://bjhke8tq76u0c"]
+
+[ext_resource type="Script" uid="uid://c2u1iiomv8l5h" path="res://scripts/interact_component.gd" id="1_lipib"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_5bokr"]
+radius = 68.0294
+
+[node name="InteractComponent" type="Node2D" unique_id=2117206578]
+script = ExtResource("1_lipib")
+
+[node name="InteractRange" type="Area2D" parent="." unique_id=1097130391]
+collision_layer = 0
+collision_mask = 8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractRange" unique_id=1900466689]
+shape = SubResource("CircleShape2D_5bokr")
+
+[connection signal="area_entered" from="InteractRange" to="." method="_interact_range_entered"]
+[connection signal="area_exited" from="InteractRange" to="." method="_interact_range_area_exited"]

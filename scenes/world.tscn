@@ -1,0 +1,697 @@
+[gd_scene format=3 uid="uid://7q3pxi0o01b2"]
+
+[ext_resource type="Script" uid="uid://dlifbqnknvjq2" path="res://scripts/world.gd" id="1_i7141"]
+[ext_resource type="Texture2D" uid="uid://c6b1odqdmks7" path="res://assets/map/full_sub.png" id="1_rwgxs"]
+[ext_resource type="PackedScene" uid="uid://cvkyw12vqhtal" path="res://scenes/player.tscn" id="2_4wyf3"]
+[ext_resource type="Script" uid="uid://bciqurhnre2g4" path="res://scripts/world_lights.gd" id="3_qfnet"]
+[ext_resource type="PackedScene" uid="uid://c6158c7ou8q7k" path="res://scenes/reusables/light_switch.tscn" id="4_i7141"]
+[ext_resource type="PackedScene" uid="uid://c1rnb24pmwlxx" path="res://scenes/reusables/camera_interactable.tscn" id="5_qfnet"]
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_i7141"]
+polygon = PackedVector2Array(-255.8763, -102.474236, 327.83508, -102.474236, 335.8763, -109.27836, -262.06186, -109.48454)
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_4mrxx"]
+polygon = PackedVector2Array(-255.8763, 89.48454, 328.04126, 89.48454, 334.84537, 96.49485, -262.06186, 96.49485)
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_7r4gi"]
+polygon = PackedVector2Array(-256.0825, -102.474236, -255.8763, 89.48454, -262.06186, 96.49485, -262.06186, -109.48454)
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_w7kh3"]
+polygon = PackedVector2Array(328.04126, -103.29897, 335.8763, -109.69073, 336.0825, 96.90722, 328.04126, 89.69073)
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_e3hyu"]
+polygon = PackedVector2Array(-61.03093, -74.43299, -53.814438, -74.43299, -54.020622, -102.26805, -60.824745, -102.474236)
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_q5onr"]
+polygon = PackedVector2Array(36.701035, -103.29897, 37.113403, -74.22681, 29.89691, -74.43299, 30.103094, -105.15465)
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_jhx03"]
+polygon = PackedVector2Array(250.92786, -102.886604, 251.13403, -74.43299, 257.93817, -74.43299, 257.93817, -103.50516)
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_o8fc1"]
+polygon = PackedVector2Array(-60.824745, -44.74227, -53.814438, -44.74227, -53.814438, -11.752578, -60.824745, -11.752578, -60.824745, -18.762888, -258.35052, -18.556702, -258.14435, -25.7732, -60.824745, -25.7732)
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_xo05s"]
+polygon = PackedVector2Array(30.30928, -44.74227, 37.319588, -44.74227, 37.319588, -23.711342, 251.13405, -23.711342, 251.13405, -44.74227, 258.14435, -44.74227, 258.14435, 19.381443, 251.13405, 19.381443, 251.13405, -16.701033, 37.319588, -16.494846, 37.319588, -11.546392, 30.103096, -11.546392)
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_dss4m"]
+polygon = PackedVector2Array(-115.67011, 48.247425, -108.6598, 48.247425, -108.6598, 31.340208, 30.30928, 31.340208, 30.30928, 90.51547, 37.319588, 90.72166, 37.319588, 16.28866, 30.103096, 16.28866, 30.103096, 24.329897, -53.814438, 24.329897, -53.814438, 16.28866, -60.824745, 16.28866, -60.824745, 24.329897, -115.67011, 24.329897)
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_7t5mc"]
+polygon = PackedVector2Array(-115.67011, 89.69073, -115.67011, 76.288666, -108.86599, 76.288666, -108.86599, 90.103096)
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_lakw3"]
+polygon = PackedVector2Array(258.14435, 47.422684, 258.35052, 90.30929, 251.13405, 90.30929, 251.34023, 47.422684)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_i7141"]
+radius = 9.072174
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_4mrxx"]
+radius = 7.845897
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_7r4gi"]
+radius = 8.249983
+
+[sub_resource type="Gradient" id="Gradient_qfnet"]
+offsets = PackedFloat32Array(0, 0.7358491)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_i7141"]
+gradient = SubResource("Gradient_qfnet")
+width = 512
+height = 512
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[sub_resource type="Gradient" id="Gradient_4mrxx"]
+offsets = PackedFloat32Array(0, 0.7358491)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_7r4gi"]
+gradient = SubResource("Gradient_4mrxx")
+width = 512
+height = 512
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[sub_resource type="Gradient" id="Gradient_w7kh3"]
+offsets = PackedFloat32Array(0, 0.7358491)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_e3hyu"]
+gradient = SubResource("Gradient_w7kh3")
+width = 512
+height = 512
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[sub_resource type="Gradient" id="Gradient_i7141"]
+offsets = PackedFloat32Array(0, 0.7358491)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_4mrxx"]
+gradient = SubResource("Gradient_i7141")
+width = 512
+height = 512
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[sub_resource type="Gradient" id="Gradient_7r4gi"]
+offsets = PackedFloat32Array(0, 0.7358491)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_w7kh3"]
+gradient = SubResource("Gradient_7r4gi")
+width = 512
+height = 512
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[sub_resource type="Gradient" id="Gradient_q5onr"]
+offsets = PackedFloat32Array(0, 0.7358491)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_oo54l"]
+gradient = SubResource("Gradient_q5onr")
+width = 512
+height = 512
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[sub_resource type="Gradient" id="Gradient_e3hyu"]
+offsets = PackedFloat32Array(0, 0.7358491)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_q5onr"]
+gradient = SubResource("Gradient_e3hyu")
+width = 512
+height = 512
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[sub_resource type="Gradient" id="Gradient_jhx03"]
+offsets = PackedFloat32Array(0, 0.7358491)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_o8fc1"]
+gradient = SubResource("Gradient_jhx03")
+width = 512
+height = 512
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[sub_resource type="Gradient" id="Gradient_xo05s"]
+offsets = PackedFloat32Array(0, 0.7358491)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_dss4m"]
+gradient = SubResource("Gradient_xo05s")
+width = 512
+height = 512
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[sub_resource type="Gradient" id="Gradient_7t5mc"]
+offsets = PackedFloat32Array(0, 0.7358491)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_kpybi"]
+gradient = SubResource("Gradient_7t5mc")
+width = 512
+height = 512
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[sub_resource type="Gradient" id="Gradient_ctatt"]
+offsets = PackedFloat32Array(0, 0.7358491)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_xgqkh"]
+gradient = SubResource("Gradient_ctatt")
+width = 512
+height = 512
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[sub_resource type="Gradient" id="Gradient_munwf"]
+offsets = PackedFloat32Array(0, 0.7358491)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_ts3gi"]
+gradient = SubResource("Gradient_munwf")
+width = 512
+height = 512
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[sub_resource type="Gradient" id="Gradient_0nbtd"]
+offsets = PackedFloat32Array(0, 0.7358491)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_37qwj"]
+gradient = SubResource("Gradient_0nbtd")
+width = 512
+height = 512
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[sub_resource type="Gradient" id="Gradient_navra"]
+offsets = PackedFloat32Array(0, 0.7358491)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_luhhm"]
+gradient = SubResource("Gradient_navra")
+width = 512
+height = 512
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[sub_resource type="Gradient" id="Gradient_fh13f"]
+offsets = PackedFloat32Array(0, 0.7358491)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_rup4s"]
+gradient = SubResource("Gradient_fh13f")
+width = 512
+height = 512
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[sub_resource type="Gradient" id="Gradient_4kbfs"]
+offsets = PackedFloat32Array(0, 0.7358491)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_f17e3"]
+gradient = SubResource("Gradient_4kbfs")
+width = 512
+height = 512
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[sub_resource type="Gradient" id="Gradient_x2olw"]
+offsets = PackedFloat32Array(0, 0.7358491)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_817gm"]
+gradient = SubResource("Gradient_x2olw")
+width = 512
+height = 512
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[sub_resource type="Gradient" id="Gradient_ggc52"]
+offsets = PackedFloat32Array(0, 0.7358491)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_l8ah6"]
+gradient = SubResource("Gradient_ggc52")
+width = 512
+height = 512
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[sub_resource type="Gradient" id="Gradient_o8fc1"]
+offsets = PackedFloat32Array(0, 0.7358491)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_xo05s"]
+gradient = SubResource("Gradient_o8fc1")
+width = 512
+height = 512
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[sub_resource type="Gradient" id="Gradient_dss4m"]
+offsets = PackedFloat32Array(0, 0.7358491)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_7t5mc"]
+gradient = SubResource("Gradient_dss4m")
+width = 512
+height = 512
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[sub_resource type="Gradient" id="Gradient_lakw3"]
+offsets = PackedFloat32Array(0, 0.7358491)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_pm21f"]
+gradient = SubResource("Gradient_lakw3")
+width = 512
+height = 512
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[sub_resource type="Gradient" id="Gradient_2lf6f"]
+offsets = PackedFloat32Array(0, 0.7358491)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_7iits"]
+gradient = SubResource("Gradient_2lf6f")
+width = 512
+height = 512
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[node name="world" type="Node2D" unique_id=955086723]
+script = ExtResource("1_i7141")
+
+[node name="map" type="Sprite2D" parent="." unique_id=1368763784]
+texture_filter = 1
+position = Vector2(9, 15)
+scale = Vector2(4.85, 4.85)
+texture = ExtResource("1_rwgxs")
+
+[node name="map_wall_colliders" type="StaticBody2D" parent="map" unique_id=391738150]
+collision_layer = 17
+collision_mask = 0
+
+[node name="top_wall" type="CollisionPolygon2D" parent="map/map_wall_colliders" unique_id=149287164 groups=["shadow_blockers"]]
+polygon = PackedVector2Array(-255.8763, -102.474236, 327.83508, -102.474236, 335.8763, -109.27836, -262.06186, -109.48454)
+
+[node name="LightOccluder2D" type="LightOccluder2D" parent="map/map_wall_colliders/top_wall" unique_id=1802331336]
+occluder = SubResource("OccluderPolygon2D_i7141")
+
+[node name="bottom_wall" type="CollisionPolygon2D" parent="map/map_wall_colliders" unique_id=2053725618 groups=["shadow_blockers"]]
+polygon = PackedVector2Array(-255.8763, 89.48454, 328.04126, 89.48454, 334.84537, 96.49485, -262.06186, 96.49485)
+
+[node name="LightOccluder2D" type="LightOccluder2D" parent="map/map_wall_colliders/bottom_wall" unique_id=1177861506]
+occluder = SubResource("OccluderPolygon2D_4mrxx")
+
+[node name="left_wall" type="CollisionPolygon2D" parent="map/map_wall_colliders" unique_id=1649646944 groups=["shadow_blockers"]]
+polygon = PackedVector2Array(-256.0825, -102.474236, -255.8763, 89.48454, -262.06186, 96.49485, -262.06186, -109.48454)
+
+[node name="LightOccluder2D" type="LightOccluder2D" parent="map/map_wall_colliders/left_wall" unique_id=1589819268]
+occluder = SubResource("OccluderPolygon2D_7r4gi")
+
+[node name="right_wall" type="CollisionPolygon2D" parent="map/map_wall_colliders" unique_id=1508279487 groups=["shadow_blockers"]]
+polygon = PackedVector2Array(328.04126, -103.29897, 335.8763, -109.69073, 336.0825, 96.90722, 328.04126, 89.69073)
+
+[node name="LightOccluder2D" type="LightOccluder2D" parent="map/map_wall_colliders/right_wall" unique_id=554088915]
+occluder = SubResource("OccluderPolygon2D_w7kh3")
+
+[node name="wall1" type="CollisionPolygon2D" parent="map/map_wall_colliders" unique_id=601047561 groups=["shadow_blockers"]]
+polygon = PackedVector2Array(-61.03093, -74.43299, -53.814438, -74.43299, -54.020622, -102.26805, -60.824745, -102.474236)
+
+[node name="LightOccluder2D" type="LightOccluder2D" parent="map/map_wall_colliders/wall1" unique_id=53313278]
+occluder = SubResource("OccluderPolygon2D_e3hyu")
+
+[node name="wall2" type="CollisionPolygon2D" parent="map/map_wall_colliders" unique_id=1560886100 groups=["shadow_blockers"]]
+polygon = PackedVector2Array(36.701035, -103.29897, 37.113403, -74.22681, 29.89691, -74.43299, 30.103094, -105.15465)
+
+[node name="LightOccluder2D" type="LightOccluder2D" parent="map/map_wall_colliders/wall2" unique_id=1909474083]
+occluder = SubResource("OccluderPolygon2D_q5onr")
+
+[node name="wall3" type="CollisionPolygon2D" parent="map/map_wall_colliders" unique_id=905342772 groups=["shadow_blockers"]]
+polygon = PackedVector2Array(250.92786, -102.886604, 251.13403, -74.43299, 257.93817, -74.43299, 257.93817, -103.50516)
+
+[node name="LightOccluder2D" type="LightOccluder2D" parent="map/map_wall_colliders/wall3" unique_id=1542627978]
+occluder = SubResource("OccluderPolygon2D_jhx03")
+
+[node name="wall4" type="CollisionPolygon2D" parent="map/map_wall_colliders" unique_id=1832308741 groups=["shadow_blockers"]]
+position = Vector2(-0.20618558, 0.20618558)
+polygon = PackedVector2Array(-60.824745, -44.74227, -53.814438, -44.74227, -53.814438, -11.752578, -60.824745, -11.752578, -60.824745, -18.762888, -258.35052, -18.556702, -258.14435, -25.7732, -60.824745, -25.7732)
+
+[node name="LightOccluder2D" type="LightOccluder2D" parent="map/map_wall_colliders/wall4" unique_id=91993621]
+occluder = SubResource("OccluderPolygon2D_o8fc1")
+
+[node name="wall5" type="CollisionPolygon2D" parent="map/map_wall_colliders" unique_id=2125711353 groups=["shadow_blockers"]]
+position = Vector2(-0.20618558, 0.20618558)
+polygon = PackedVector2Array(30.30928, -44.74227, 37.319588, -44.74227, 37.319588, -23.711342, 251.13405, -23.711342, 251.13405, -44.74227, 258.14435, -44.74227, 258.14435, 19.381443, 251.13405, 19.381443, 251.13405, -16.701033, 37.319588, -16.494846, 37.319588, -11.546392, 30.103096, -11.546392)
+
+[node name="LightOccluder2D" type="LightOccluder2D" parent="map/map_wall_colliders/wall5" unique_id=20988942]
+occluder = SubResource("OccluderPolygon2D_xo05s")
+
+[node name="wall6" type="CollisionPolygon2D" parent="map/map_wall_colliders" unique_id=2096596199 groups=["shadow_blockers"]]
+position = Vector2(-0.20618558, 0.20618558)
+polygon = PackedVector2Array(-115.67011, 48.247425, -108.6598, 48.247425, -108.6598, 31.340208, 30.30928, 31.340208, 30.30928, 90.51547, 37.319588, 90.72166, 37.319588, 16.28866, 30.103096, 16.28866, 30.103096, 24.329897, -53.814438, 24.329897, -53.814438, 16.28866, -60.824745, 16.28866, -60.824745, 24.329897, -115.67011, 24.329897)
+
+[node name="LightOccluder2D" type="LightOccluder2D" parent="map/map_wall_colliders/wall6" unique_id=1577402786]
+occluder = SubResource("OccluderPolygon2D_dss4m")
+
+[node name="wall7" type="CollisionPolygon2D" parent="map/map_wall_colliders" unique_id=361799490 groups=["shadow_blockers"]]
+position = Vector2(-0.20618558, 0.20618558)
+polygon = PackedVector2Array(-115.67011, 89.69073, -115.67011, 76.288666, -108.86599, 76.288666, -108.86599, 90.103096)
+
+[node name="LightOccluder2D" type="LightOccluder2D" parent="map/map_wall_colliders/wall7" unique_id=817022228]
+occluder = SubResource("OccluderPolygon2D_7t5mc")
+
+[node name="wall8" type="CollisionPolygon2D" parent="map/map_wall_colliders" unique_id=1961748807 groups=["shadow_blockers"]]
+position = Vector2(-0.20618558, 0.20618558)
+polygon = PackedVector2Array(258.14435, 47.422684, 258.35052, 90.30929, 251.13405, 90.30929, 251.34023, 47.422684)
+
+[node name="LightOccluder2D" type="LightOccluder2D" parent="map/map_wall_colliders/wall8" unique_id=507197134]
+occluder = SubResource("OccluderPolygon2D_lakw3")
+
+[node name="map_colliders" type="StaticBody2D" parent="map" unique_id=2096833246]
+visible = false
+collision_mask = 0
+
+[node name="bunks" type="CollisionPolygon2D" parent="map/map_colliders" unique_id=1588205397]
+position = Vector2(-0.20618558, 0.20618558)
+polygon = PackedVector2Array(-255.67012, -75.051544, -71.75258, -75.46393, -71.75258, -102.47423, -255.46394, -102.47423)
+
+[node name="bunks_table" type="CollisionPolygon2D" parent="map/map_colliders" unique_id=405544653]
+position = Vector2(-0.20618558, 0.20618558)
+polygon = PackedVector2Array(-177.73198, -42.680416, -137.73198, -42.680416, -137.52579, -25.773197, -177.52579, -25.773197)
+
+[node name="camera1" type="CollisionPolygon2D" parent="map/map_colliders" unique_id=1465978312]
+position = Vector2(-0.41237116, 0.41237116)
+polygon = PackedVector2Array(-15.463919, -84.53609, -7.2164955, -84.74228, -9.0721655, -99.17526, -14.845362, -99.17526)
+
+[node name="camera2" type="CollisionPolygon2D" parent="map/map_colliders" unique_id=744130217]
+position = Vector2(4.5360827, 0.41237116)
+polygon = PackedVector2Array(-239.58765, 58.969078, -248.6598, 58.969078, -248.6598, 64.12371, -245.36084, 64.12371, -246.39177, 70.30928, -239.17528, 69.07217, -242.26805, 67.01031, -242.47424, 64.12371, -239.58765, 64.12371)
+
+[node name="camera3" type="CollisionPolygon2D" parent="map/map_colliders" unique_id=1792956858]
+position = Vector2(4.536083, 0.41237116)
+polygon = PackedVector2Array(-44.948456, 67.01031, -45.979385, 80.41238, -39.381447, 79.17526, -40.20619, 67.2165)
+
+[node name="generators" type="CollisionPolygon2D" parent="map/map_colliders" unique_id=258106367]
+position = Vector2(4.5360827, 0.41237116)
+polygon = PackedVector2Array(-260.2062, 52.16495, -182.26805, 52.16495, -182.47424, -18.350517, -260.61856, -18.762888)
+
+[node name="top_lab" type="CollisionPolygon2D" parent="map/map_colliders" unique_id=1585381825]
+position = Vector2(4.536083, 0.41237116)
+polygon = PackedVector2Array(47.01031, -102.26805, 47.01031, -81.855675, 246.39177, -81.855675, 246.18558, -102.68042)
+
+[node name="top_lab_chair1" type="CollisionShape2D" parent="map/map_colliders" unique_id=584162780]
+position = Vector2(62.47424, -73.40206)
+shape = SubResource("CircleShape2D_i7141")
+
+[node name="top_lab_chair2" type="CollisionShape2D" parent="map/map_colliders" unique_id=753019888]
+position = Vector2(107.2165, -72.16495)
+shape = SubResource("CircleShape2D_4mrxx")
+
+[node name="top_lab_cart" type="CollisionPolygon2D" parent="map/map_colliders" unique_id=859308275]
+position = Vector2(4.536083, 0.41237116)
+polygon = PackedVector2Array(167.42268, -25.7732, 166.59795, -42.474228, 193.19589, -49.896908, 198.14435, -43.71134, 197.93816, -30.927837)
+
+[node name="top_lab_bottom_shelf" type="CollisionPolygon2D" parent="map/map_colliders" unique_id=68238669]
+position = Vector2(4.536083, 0.41237116)
+polygon = PackedVector2Array(127.42268, -30.927837, 157.52579, -30.927837, 157.52579, -23.711342, 127.42268, -23.917528)
+
+[node name="office" type="CollisionPolygon2D" parent="map/map_colliders" unique_id=1325656962]
+position = Vector2(4.536083, 0.41237116)
+polygon = PackedVector2Array(323.50516, -62.06186, 298.35052, -62.06186, 298.55673, 43.09279, 323.50516, 43.09279)
+
+[node name="office_chair" type="CollisionShape2D" parent="map/map_colliders" unique_id=812346809]
+position = Vector2(294.02063, -40.618557)
+shape = SubResource("CircleShape2D_i7141")
+
+[node name="bottom_lab_chair1" type="CollisionShape2D" parent="map/map_colliders" unique_id=1923634680]
+position = Vector2(191.95876, 60.824738)
+shape = SubResource("CircleShape2D_7r4gi")
+
+[node name="bottom_lab_chair2" type="CollisionShape2D" parent="map/map_colliders" unique_id=1382867995]
+position = Vector2(104.12371, 60.824745)
+shape = SubResource("CircleShape2D_7r4gi")
+
+[node name="bottom_lab_chair3" type="CollisionShape2D" parent="map/map_colliders" unique_id=572171874]
+position = Vector2(71.75258, 60.20619)
+shape = SubResource("CircleShape2D_7r4gi")
+
+[node name="bottom_lab" type="CollisionPolygon2D" parent="map/map_colliders" unique_id=2030197079]
+position = Vector2(4.536083, 0.41237116)
+polygon = PackedVector2Array(32.57732, 50.927837, 38.969074, 51.34021, 40.412373, 49.278355, 48.247425, 49.278355, 48.247425, 50.927837, 54.43299, 50.927837, 54.43299, 68.86598, 135.46393, 69.07217, 135.6701, 89.07217, 156.49486, 89.07217, 156.28867, 69.07217, 215.46393, 69.27835, 215.67012, 92.78351, 28.865978, 91.95876)
+
+[node name="camera3_shelves" type="CollisionPolygon2D" parent="map/map_colliders" unique_id=1323714587]
+position = Vector2(4.536083, 0.41237116)
+polygon = PackedVector2Array(-114.63918, 44.3299, 12.57732, 44.123714, 12.371134, 29.89691, 26.597939, 30.309278, 26.804123, 91.34021, 13.402061, 90.515465, 13.195875, 82.26804, -16.288662, 82.06186, -16.288662, 90.92784, -64.74227, 90.72165, -64.53609, 82.26804, -94.433, 82.26804, -94.63918, 91.95876, 28.865978, 93.60825, 29.27835, 28.247423, -114.02063, 28.659796)
+
+[node name="bottom_lab_shelves" type="CollisionPolygon2D" parent="map/map_colliders" unique_id=939507835]
+position = Vector2(4.536083, 0.41237116)
+polygon = PackedVector2Array(80.61856, -17.525774, 80.61856, -1.443299, 110.30928, -1.8556702, 110.30928, -18.969074)
+
+[node name="lights" type="Node2D" parent="map" unique_id=1525768300]
+script = ExtResource("3_qfnet")
+
+[node name="generator_room" type="Node2D" parent="map/lights" unique_id=20685050]
+visible = false
+
+[node name="top_right" type="PointLight2D" parent="map/lights/generator_room" unique_id=2114082227]
+position = Vector2(-63.092773, -16.70103)
+energy = 2.0
+shadow_enabled = true
+texture = SubResource("GradientTexture2D_i7141")
+
+[node name="mid_right" type="PointLight2D" parent="map/lights/generator_room" unique_id=1012550633]
+position = Vector2(-117.1134, 22.68041)
+shadow_enabled = true
+texture = SubResource("GradientTexture2D_7r4gi")
+texture_scale = 0.4
+
+[node name="bottom_left" type="PointLight2D" parent="map/lights/generator_room" unique_id=1901561638]
+position = Vector2(-249.89691, 84.329895)
+energy = 2.5
+shadow_enabled = true
+texture = SubResource("GradientTexture2D_e3hyu")
+
+[node name="bunks" type="Node2D" parent="map/lights" unique_id=669634366]
+
+[node name="bottom_left" type="PointLight2D" parent="map/lights/bunks" unique_id=1419301883]
+position = Vector2(-252.37111, -28.865978)
+energy = 2.0
+shadow_enabled = true
+texture = SubResource("GradientTexture2D_4mrxx")
+
+[node name="top_right" type="PointLight2D" parent="map/lights/bunks" unique_id=1099952352]
+position = Vector2(-62.68041, -100.41244)
+shadow_enabled = true
+texture = SubResource("GradientTexture2D_w7kh3")
+
+[node name="bottom_right" type="PointLight2D" parent="map/lights/bunks" unique_id=2041552674]
+position = Vector2(-62.680412, -27.42267)
+shadow_enabled = true
+texture = SubResource("GradientTexture2D_oo54l")
+
+[node name="central_room" type="Node2D" parent="map/lights" unique_id=1784671828]
+
+[node name="top_left" type="PointLight2D" parent="map/lights/central_room" unique_id=1267058143]
+position = Vector2(-52.9897, -101.44341)
+energy = 2.0
+shadow_enabled = true
+texture = SubResource("GradientTexture2D_q5onr")
+texture_scale = 0.5
+
+[node name="top_right" type="PointLight2D" parent="map/lights/central_room" unique_id=1656721265]
+position = Vector2(28.865986, -101.44341)
+energy = 2.0
+shadow_enabled = true
+texture = SubResource("GradientTexture2D_o8fc1")
+texture_scale = 0.5
+
+[node name="mid_left" type="PointLight2D" parent="map/lights/central_room" unique_id=1627126170]
+position = Vector2(-54.02065, -36.701027)
+shadow_enabled = true
+texture = SubResource("GradientTexture2D_dss4m")
+texture_scale = 0.6
+
+[node name="bottom_right" type="PointLight2D" parent="map/lights/central_room" unique_id=291253397]
+position = Vector2(29.896914, 24.536083)
+energy = 2.0
+shadow_enabled = true
+texture = SubResource("GradientTexture2D_kpybi")
+texture_scale = 0.6
+
+[node name="storage_room" type="Node2D" parent="map/lights" unique_id=585731914]
+visible = false
+
+[node name="top_right" type="PointLight2D" parent="map/lights/storage_room" unique_id=1380613927]
+position = Vector2(26.804127, 34.020622)
+energy = 3.5
+shadow_enabled = true
+texture = SubResource("GradientTexture2D_xgqkh")
+texture_scale = 0.6
+
+[node name="bottom_left" type="PointLight2D" parent="map/lights/storage_room" unique_id=1790922606]
+position = Vector2(-107.83505, 87.2165)
+energy = 2.5
+shadow_enabled = true
+texture = SubResource("GradientTexture2D_ts3gi")
+texture_scale = 0.6
+
+[node name="bottom_lab" type="Node2D" parent="map/lights" unique_id=1240828333]
+visible = false
+
+[node name="top_left" type="PointLight2D" parent="map/lights/bottom_lab" unique_id=1052396606]
+position = Vector2(37.113396, -14.639177)
+scale = Vector2(1.0013692, 1.0053964)
+energy = 3.0
+shadow_enabled = true
+texture = SubResource("GradientTexture2D_37qwj")
+texture_scale = 0.6
+
+[node name="top_mid" type="PointLight2D" parent="map/lights/bottom_lab" unique_id=2085808090]
+position = Vector2(150.3093, -11.958763)
+scale = Vector2(0.8271586, 1.2039305)
+energy = 3.0
+shadow_enabled = true
+texture = SubResource("GradientTexture2D_luhhm")
+texture_scale = 0.7
+
+[node name="top_right" type="PointLight2D" parent="map/lights/bottom_lab" unique_id=17274598]
+position = Vector2(249.69083, -12.371134)
+scale = Vector2(0.8271586, 1.2039305)
+energy = 3.0
+shadow_enabled = true
+texture = SubResource("GradientTexture2D_rup4s")
+texture_scale = 0.65
+
+[node name="top_lab" type="Node2D" parent="map/lights" unique_id=168128337]
+
+[node name="top_left" type="PointLight2D" parent="map/lights/top_lab" unique_id=1716296418]
+position = Vector2(41.237118, -97.319626)
+scale = Vector2(1.0013692, 1.0053964)
+energy = 3.0
+shadow_enabled = true
+texture = SubResource("GradientTexture2D_f17e3")
+texture_scale = 0.6
+
+[node name="bottom_mid" type="PointLight2D" parent="map/lights/top_lab" unique_id=124509165]
+position = Vector2(150.3093, -28.86598)
+scale = Vector2(0.8271586, 1.2039305)
+energy = 3.0
+shadow_enabled = true
+texture = SubResource("GradientTexture2D_817gm")
+texture_scale = 0.6
+
+[node name="top_right" type="PointLight2D" parent="map/lights/top_lab" unique_id=1142148036]
+position = Vector2(246.18558, -97.731964)
+scale = Vector2(0.8271586, 1.2039305)
+energy = 2.5
+shadow_enabled = true
+texture = SubResource("GradientTexture2D_l8ah6")
+texture_scale = 0.6
+
+[node name="office" type="Node2D" parent="map/lights" unique_id=1097784213]
+visible = false
+
+[node name="top_left" type="PointLight2D" parent="map/lights/office" unique_id=466296963]
+position = Vector2(260.82474, -98.14433)
+scale = Vector2(1.0013692, 1.0053964)
+energy = 2.0
+shadow_enabled = true
+texture = SubResource("GradientTexture2D_xo05s")
+texture_scale = 0.6
+
+[node name="top_right" type="PointLight2D" parent="map/lights/office" unique_id=901681087]
+position = Vector2(322.88666, -97.52578)
+scale = Vector2(0.8271586, 1.2039305)
+energy = 2.0
+shadow_enabled = true
+texture = SubResource("GradientTexture2D_7t5mc")
+texture_scale = 0.5
+
+[node name="bottom_left" type="PointLight2D" parent="map/lights/office" unique_id=1326751213]
+position = Vector2(262.68042, 84.12372)
+scale = Vector2(0.8271586, 1.2039305)
+energy = 2.0
+shadow_enabled = true
+texture = SubResource("GradientTexture2D_pm21f")
+texture_scale = 0.6
+
+[node name="bottom_right" type="PointLight2D" parent="map/lights/office" unique_id=321011492]
+position = Vector2(323.299, 85.567)
+scale = Vector2(0.8271586, 1.2039305)
+energy = 2.0
+shadow_enabled = true
+texture = SubResource("GradientTexture2D_7iits")
+texture_scale = 0.5
+
+[node name="light_switches" type="Node2D" parent="map" unique_id=666999858]
+
+[node name="bunks_switch" parent="map/light_switches" unique_id=716668774 instance=ExtResource("4_i7141")]
+position = Vector2(-122.47422, -31.340206)
+light_name = "bunks"
+
+[node name="central_switch1" parent="map/light_switches" unique_id=39438908 instance=ExtResource("4_i7141")]
+position = Vector2(-15.463918, 18.969074)
+light_name = "central_room"
+
+[node name="central_switch2" parent="map/light_switches" unique_id=1619095483 instance=ExtResource("4_i7141")]
+position = Vector2(23.917526, -40.412373)
+light_name = "central_room"
+
+[node name="generator_switch1" parent="map/light_switches" unique_id=1083745811 instance=ExtResource("4_i7141")]
+position = Vector2(-151.34021, 84.329895)
+light_name = "generator_room"
+
+[node name="generator_switch2" parent="map/light_switches" unique_id=2062174030 instance=ExtResource("4_i7141")]
+position = Vector2(-78.35052, 18.969072)
+light_name = "generator_room"
+
+[node name="storage_switch1" parent="map/light_switches" unique_id=802152076 instance=ExtResource("4_i7141")]
+position = Vector2(24.123713, 61.443302)
+light_name = "storage_room"
+
+[node name="bottom_lab_switch" parent="map/light_switches" unique_id=114898107 instance=ExtResource("4_i7141")]
+position = Vector2(43.092785, 21.03093)
+light_name = "bottom_lab"
+
+[node name="bottom_lab_switch2" parent="map/light_switches" unique_id=322845038 instance=ExtResource("4_i7141")]
+position = Vector2(245.36084, 54.226807)
+light_name = "bottom_lab"
+
+[node name="top_lab_switch" parent="map/light_switches" unique_id=1032826816 instance=ExtResource("4_i7141")]
+position = Vector2(42.886597, -40.618557)
+light_name = "top_lab"
+
+[node name="office_switch" parent="map/light_switches" unique_id=1236326400 instance=ExtResource("4_i7141")]
+position = Vector2(263.0928, -10.721649)
+light_name = "office"
+
+[node name="light_switches" type="Node2D" parent="map/light_switches" unique_id=1233460816]
+
+[node name="cameras" type="Node2D" parent="map" unique_id=415988652]
+
+[node name="generator_camera" parent="map/cameras" unique_id=1079737474 instance=ExtResource("5_qfnet")]
+position = Vector2(-239.38145, 64.3299)
+camera_name = "generator"
+
+[node name="player" parent="." unique_id=1645254312 instance=ExtResource("2_4wyf3")]
+position = Vector2(-590, -254)
+
+[node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=1143895975]
+color = Color(0.29219002, 0.29219005, 0.29219002, 1)
